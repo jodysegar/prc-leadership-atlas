@@ -108,6 +108,7 @@ def main():
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
     pub = dict(d)
     pub['pending'] = []
+    pub['meta'] = dict(d['meta'], counts=dict(d['meta']['counts'], pendingReview=0))
     text = pretty(pub)
     assert json.loads(text) == pub
     with open(REPO, 'w', encoding='utf-8') as f:

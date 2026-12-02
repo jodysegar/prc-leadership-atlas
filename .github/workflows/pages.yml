@@ -31,6 +31,7 @@ jobs:
           import json
           d = json.load(open('data/atlas.json', encoding='utf-8'))
           d['pending'] = []
+          d['meta'].get('counts', {})['pendingReview'] = 0
           json.dump(d, open('_site/data/atlas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
           PY
           touch _site/.nojekyll
