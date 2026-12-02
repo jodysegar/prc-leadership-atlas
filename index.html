@@ -1,0 +1,751 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRC Leadership Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* One calm column: the seven leaders across the top, then one branch at a time; every person opens in a side drawer. Opens in dark mode. */
+:root{--bg:#F5F6F8;--panel:#FFFFFF;--ink:#15181C;--muted:#5B6470;--line:#DDE1E7;--soft:#EEF0F3;
+--red:#B4232C;--redsoft:#FBECEC;--onred:#FFFFFF;--warn:#855600;--warnsoft:#FAF0D9;
+--party:#B4232C;--state:#2B6CB0;--legislature:#A66A12;--judiciary:#A66A12;--military:#58762A;--province:#7650A6;--soe:#0E7A78;
+--display:'Source Serif 4',Georgia,serif;--body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--han:'Noto Serif SC','Songti SC',serif;
+--shadow:0 10px 30px rgba(20,24,28,.12);color-scheme:light}
+:root[data-mode="dark"]{--bg:#121417;--panel:#1A1D21;--ink:#ECEDEF;--muted:#9AA2AD;--line:#2D323A;--soft:#22262B;
+--red:#F0605A;--redsoft:#3A2020;--onred:#170E0E;--warn:#E3B65C;--warnsoft:#3A2F17;
+--party:#F0605A;--state:#86B6E6;--legislature:#E0B565;--judiciary:#E0B565;--military:#A9C072;--province:#C7A3E0;--soe:#6CCFCB;
+--shadow:0 12px 34px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+a{color:var(--red)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);text-wrap:balance}
+h1{font-size:28px;line-height:34px}
+h2{font-size:19px;line-height:26px}
+.zh{font-family:var(--han)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}
+.small{font-size:13px;line-height:19px}
+.grow{flex:1}
+/* header */
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:0 28px;min-height:60px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--display);font-size:20px}
+.brand span{color:var(--red);font-size:14px}
+nav.views{display:flex;gap:4px}
+nav.views a{display:flex;align-items:center;padding:0 14px;height:60px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav.views a:hover{color:var(--ink)}
+nav.views a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--red)}
+.search{position:relative}
+.search input{height:36px;width:230px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.search ul{position:absolute;top:42px;right:0;width:340px;max-width:86vw;max-height:380px;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.search li a{display:block;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.search li a:hover,.search li a:focus{background:var(--soft)}
+.minor{display:flex;align-items:center;gap:14px;font-size:13px}
+.minor a,.minor button{color:var(--muted);text-decoration:none;background:none;border:none;padding:6px 0}
+.minor a:hover,.minor button:hover,.minor a[aria-current="page"]{color:var(--ink)}
+.minor .mode{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px}
+.minor .mode .mi{display:none}
+main{padding:26px 28px 80px;max-width:1240px;margin:0 auto}
+footer{max-width:1240px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:var(--muted)}
+/* shared pieces */
+.titlebar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:6px}
+.lede{max-width:70ch;color:var(--muted);margin-bottom:18px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.eyebrow .zh{letter-spacing:0;font-weight:500}
+[data-help]{cursor:help}
+.tag[data-help]{text-decoration:underline dotted;text-underline-offset:2px}
+.menu{height:36px;padding:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:14px}
+.bar{margin-bottom:14px}
+#pop{position:fixed;z-index:60;width:300px;max-width:calc(100vw - 24px);padding:12px 14px;background:var(--ink);color:var(--bg);border-radius:10px;font-size:13px;line-height:19px;box-shadow:var(--shadow)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.btn{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{height:32px;padding:0 13px;border:none;background:none;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.dot.pbsc{background:var(--red)}
+.dot.pb{width:8px;height:8px;border:2px solid var(--red)}
+.tag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--soft);font-size:11px;line-height:17px;font-weight:600;white-space:nowrap}
+.tag.warn{background:var(--warnsoft);color:var(--warn)}
+.tag.alert{background:var(--redsoft);color:var(--red)}
+.src{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);white-space:nowrap}
+.src:hover{color:var(--red);border-color:var(--red)}
+.pl{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pl:hover b{color:var(--red)}
+.pl .zh{color:var(--muted)}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--red);background:var(--redsoft);border-radius:10px;font-size:14px}
+/* chart */
+.pbsc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.pcard{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px 12px 11px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:10px;color:var(--ink);text-decoration:none}
+.pcard:hover{border-color:var(--red)}
+.pcard .n{font-size:11px;font-weight:600;color:var(--red);letter-spacing:.04em}
+.pcard b{font-size:15px;line-height:20px}
+.pcard .zh{font-size:16px}
+.pcard .r{margin-top:4px;font-size:12px;line-height:16px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.mcard{display:flex;flex-direction:column;gap:2px;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:19px}
+.mcard:hover{border-color:var(--red)}.mcard .zh{color:var(--muted)}.mcard .t{font-size:12.5px;line-height:17px;color:var(--muted)}
+.latest{margin:2px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:13px}
+.latest summary{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;list-style:none;min-width:0}
+.latest summary::-webkit-details-marker{display:none}
+.latest summary:hover .lp{color:var(--ink)}
+.latest .lc{font-size:11.5px;line-height:18px;padding:0 6px;border-radius:9px;background:var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.latest .lp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.latest[open] .lp{visibility:hidden}
+.latest .chev{width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .15s}
+.latest[open] .chev{transform:rotate(-135deg);margin-top:3px}
+.latest .lb{padding:0 12px 8px;border-top:1px solid var(--line)}
+.latest .li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:19px;color:var(--ink);text-decoration:none}
+.latest .li:hover span:last-child{color:var(--red)}.latest .ld{color:var(--muted);font-variant-numeric:tabular-nums}
+.latest .lall{display:inline-block;margin-top:7px}
+.npnote{margin:14px 2px 0}
+.mapcard{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.cnmap svg{width:100%;height:auto;display:block}
+.pu{fill:var(--soft);stroke:var(--bg);stroke-width:1.1;cursor:pointer;transition:fill .12s}
+.pu:hover,.pu:focus{fill:color-mix(in srgb,var(--province) 45%,var(--soft));outline:none}
+.pu.on{fill:var(--province)}
+.pu.off{fill:var(--bg);stroke:var(--line);stroke-dasharray:2 2;cursor:default}
+.provinfo .pi{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px}
+.tiers{display:flex;flex-direction:column;gap:14px}
+.tcore{align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;background:var(--red);color:var(--onred);text-decoration:none}
+.tcore .zh{font-size:24px;font-weight:700}.tcore b{font-size:13px}
+.tier{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.tl2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.tb{margin-top:8px}.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.dots a{width:13px;height:13px;border-radius:50%}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;background:var(--panel);border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);text-decoration:none}
+.chip:hover{border-color:var(--red)}
+.chip .zh,.chip .x{color:var(--muted)}
+.branches{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 16px;padding-top:22px;border-top:1px solid var(--line)}
+.branch{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;color:var(--ink)}
+.branch:hover{border-color:var(--muted)}
+.branch .c{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.branch[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.branch[aria-pressed="true"] .c{color:var(--bg);opacity:.75}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card h2 .zh{font-size:15px;font-weight:500;color:var(--muted)}
+.card h3{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px 14px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px;align-items:start}
+.rows .row:first-child{border-top:none}
+.row .rr{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.row.one{grid-template-columns:minmax(0,1fr)}
+.vacant{color:var(--muted);font-style:italic}
+.gone{opacity:.72}
+.slot{display:inline-block;padding:5px 11px;border:1px dashed var(--muted);border-radius:999px;font-size:12px;color:var(--muted)}
+.namecols{columns:4 190px;column-gap:22px;font-size:14px;line-height:20px}
+.namecols a{display:flex;align-items:baseline;gap:6px;padding:3px 0;break-inside:avoid;color:var(--ink);text-decoration:none}
+.namecols a:hover b{color:var(--red)}
+.namecols b{font-weight:500}
+.namecols .zh{color:var(--muted);font-size:13px}
+table.prov{width:100%;border-collapse:collapse;font-size:14px}
+table.prov th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px 6px 0}
+table.prov td{padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+table.prov td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto}
+.tl{margin:0 0 18px}
+.tl input[type="range"]{width:100%;accent-color:var(--red);margin:10px 0 2px}
+.ticks{position:relative;height:18px;font-size:11px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+/* people */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.fbtn{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px}
+.fbtn:hover{border-color:var(--muted)}
+.fbtn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.icard{display:flex;flex-direction:column;gap:3px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.icard:hover{border-color:var(--red)}
+.icard .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.icard .zh{color:var(--muted)}
+.icard .t{font-size:12.5px;line-height:17px;color:var(--muted)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+/* drawer */
+#shade{position:fixed;inset:0;z-index:40;background:rgba(10,12,14,.45)}
+#drawer{outline:none;position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(600px,100%);overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);padding:20px 26px 40px}
+.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.phead{display:flex;gap:16px;align-items:flex-start}
+.mono{width:64px;height:64px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff}
+:root[data-mode="dark"] .mono{color:#14171A}
+.phead h1 .zh{font-size:22px;font-weight:500}
+.posts{margin-top:6px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:20px}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:13.5px;line-height:19px;margin:18px 0 0;padding:14px 16px;background:var(--bg);border-radius:10px}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 16px;flex-wrap:wrap}
+.tabs button[role="tab"]{padding:9px 12px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-size:14px}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--red)}
+section.block{margin-bottom:22px}
+section.block h3{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+section.block p{font-size:15px;line-height:24px;max-width:66ch}
+.claim{padding:10px 13px;background:var(--bg);border-radius:8px;font-size:14px;line-height:21px;margin-top:8px}
+ol.ladder{list-style:none;margin:0;padding:0}
+ol.ladder li{display:grid;grid-template-columns:118px 14px minmax(0,1fr);column-gap:10px}
+.yr{padding-top:5px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.rail{display:flex;flex-direction:column;align-items:center}
+.rail i{width:9px;height:9px;border-radius:50%;margin-top:10px;flex:none;background:var(--red)}
+.rail s{width:2px;flex:1;background:var(--line);text-decoration:none}
+.step{padding:4px 0 16px;font-size:14px;line-height:20px}
+ol.notes{padding-left:22px;font-size:13px;line-height:20px;margin:0}
+ol.notes li{margin-bottom:8px}
+/* changes, about */
+.change{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:21px}
+svg text{font-family:var(--body)}
+.tip{position:fixed;z-index:50;pointer-events:none;padding:6px 10px;background:var(--ink);color:var(--bg);border-radius:6px;font-size:12px;max-width:320px}
+.prose{max-width:70ch}
+.prose h2{margin-top:26px;margin-bottom:6px}
+.prose p{margin-top:8px}
+@media (max-width:1000px){
+ .pbsc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .cols,.mapcard{grid-template-columns:minmax(0,1fr)}
+ nav.views a{height:44px;padding:0 10px}
+ header.top{padding:8px 16px;gap:6px 14px}
+ main{padding:18px 16px 60px}
+ footer{padding:0 16px 30px}
+ .search input{width:170px}
+ .row{grid-template-columns:minmax(0,1fr)}
+ #drawer{padding:16px 16px 40px}
+ .change{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (max-width:980px){
+ header.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand brand minor" "nav search search";align-items:center;gap:0 12px;padding:6px 16px 0}
+ header.top .grow{display:none}
+ .brand{grid-area:brand;min-width:0}.brand b{white-space:nowrap}
+ nav.views{grid-area:nav}nav.views a{height:42px;padding:0 10px 0 0;margin-right:8px}
+ .search{grid-area:search;justify-self:end;width:100%;max-width:280px}.search input{width:100%;height:34px}
+ .minor{grid-area:minor;justify-self:end}
+}
+@media (max-width:640px){
+ .brand b{font-size:17px}.brand span{display:none}
+ .search{max-width:240px}
+ .minor{gap:12px;font-size:13px}
+ .minor a[data-v="changes"]{display:none}
+ .minor .mode{padding:0;width:34px;height:34px;justify-content:center}
+ .minor .mode .mi{display:block}.minor .mode .mt{display:none}
+}
+@media (prefers-reduced-motion:no-preference){#drawer{animation:slide .16s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#chart"><b>PRC Leadership Atlas</b><span class="zh">中国领导层图谱</span></a>
+ <nav class="views" aria-label="Main views">
+  <a href="#chart" data-v="chart">Chart</a><a href="#people" data-v="people">People</a>
+ </nav>
+ <div class="grow"></div>
+ <div class="search"><label class="sr" for="q">Search officials</label><input id="q" type="search" placeholder="Search name, 姓名 or post" autocomplete="off"><ul id="qr" hidden></ul></div>
+ <div class="minor"><a href="#changes" data-v="changes">Changes</a><a href="#about" data-v="about">About</a><button type="button" class="mode" id="modebtn" aria-label="Switch between light and dark"><span class="mt">Light mode</span></button></div>
+</header>
+<main id="main"><p class="muted">Loading the atlas…</p></main>
+<footer id="foot"></footer>
+<div id="shade" hidden></div>
+<aside id="drawer" hidden aria-label="Profile" tabindex="-1"></aside>
+<div id="pop" role="tooltip" hidden></div>
+<div class="tip" id="tip" hidden></div>
+<script>
+'use strict';
+let D, BY = {};
+const ST = {date: null, view: 'chart', branch: 'center', mode: 'chart', filter: 'all', sort: 'rank', tab: 'profile', showGone: false, tlOpen: false, person: null};
+const $ = id => document.getElementById(id);
+const SECT = {party: 'Party center', state: 'State Council', legislature: 'Legislature and CPPCC', judiciary: 'Courts', military: 'Military', province: 'Provinces', soe: 'State firms and banks', unassigned: 'Not yet assigned'};
+const HELP = {
+  reported: 'Named in established reporting or identified from official footage, but not formally announced. The source is in the profile.',
+  acting: 'Filling the post without a formal appointment.',
+  unclear: 'Out of public view or absent from events this person would normally attend, with nothing announced. The reporting is cited in the profile.',
+  nopost: 'Left the last post, usually at retirement age or in a reshuffle, with no new post recorded yet. Many later move to an NPC or CPPCC committee.',
+  verify: 'A Central Committee member or alternate whose current post has not yet been matched to a source. The daily update fills these in.'
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fmt(d) { if (!d) return ''; const p = String(d).split('-'); if (p.length === 1 || !+p[1]) return p[0];
+  if (p.length === 2) return MONTHS[+p[1]-1] + ' ' + p[0]; return MONTHS[+p[1]-1] + ' ' + (+p[2]) + ', ' + p[0]; }
+const ym = d => String(d || '').slice(0, 7);
+const today = () => ym(D.meta.asOf);
+const isNow = () => ST.date === today();
+const active = (m, d) => m.from <= d && (!m.to || d < m.to);
+function members(body, d) {
+  const out = [];
+  D.people.forEach(p => p.mem.forEach(m => { if (m.body === body && active(m, d)) out.push({p, m}); }));
+  return out.sort((a, b) => (a.m.rank || 99) - (b.m.rank || 99) || a.p.name.localeCompare(b.p.name));
+}
+const inBody = (p, b, d) => p.mem.some(m => m.body === b && active(m, d));
+const inPB = (p, d) => inBody(p, 'PB', d), inPBSC = (p, d) => inBody(p, 'PBSC', d);
+const current = p => p.status === 'active' || p.status === 'designate';
+const plink = p => '#p-' + p.id;
+const col = s => s === 'unassigned' ? 'var(--muted)' : 'var(--' + (SECT[s] ? s : 'party') + ')';
+const age27 = p => p.born ? 2027 - +String(p.born).slice(0, 4) : null;
+const isAlt = (p, d) => inBody(p, 'CCA', d || today());
+function dotFor(p) { const d = ST.date || today(); return inPBSC(p, d) ? '<span class="dot pbsc" title="Standing Committee"></span>' : inPB(p, d) ? '<span class="dot pb" title="Politburo"></span>' : ''; }
+function postText(p) {
+  if (p.posts.length) return p.posts[0].title;
+  if (p.noPost && current(p)) return 'No current post. Formerly ' + (p.former || '');
+  if (current(p) && p.elected) return 'In 2022: ' + p.elected;
+  if (p.former) return 'Formerly ' + p.former;
+  if (p.elected) return 'In 2022: ' + p.elected;
+  return current(p) ? 'Central Committee member' : '';
+}
+const shortPost = p => postText(p).replace('Party Secretary of ', 'Secretary, ').replace(', Central Commission for Discipline Inspection', ', CCDI');
+function statusLabel(p) { return {expelled: 'Expelled', investigation: 'Under investigation', unclear: 'Status unclear', deceased: 'Deceased', retired: 'Retired', designate: 'Designate', removed: 'Removed from party posts', former: 'Left office'}[p.status] || ''; }
+const qTag = x => x && x.q === 'reported' ? '<span class="tag warn" data-help="reported">Reported</span>' : x && x.q === 'acting' ? '<span class="tag warn" data-help="acting">Acting</span>' : '';
+const stTag = (p, cls) => `<span class="tag ${cls}"${p.status === 'unclear' ? ' data-help="unclear"' : ''}>${esc(statusLabel(p) || 'Former')}</span>`;
+const pl = (p, extra) => `<a class="pl" href="${plink(p)}">${dotFor(p)}<b>${esc(p.name)}</b>${p.zh ? ` <span class="zh">${esc(p.zh)}</span>` : ''}</a>${extra || ''}`;
+const chip = (p, extra) => `<a class="chip" href="${plink(p)}">${dotFor(p)}<b>${esc(p.name)}</b>${p.zh ? `<span class="zh">${esc(p.zh)}</span>` : ''}${extra ? `<span class="x">${esc(extra)}</span>` : ''}</a>`;
+const clip = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s;
+let PN = null;
+function srcTag(id) { const s = D.sources[id]; if (!s) return ''; let n = '';
+  if (PN) { let i = PN.indexOf(id); if (i < 0) { PN.push(id); i = PN.length - 1; } n = '[' + (i + 1) + '] '; }
+  return `<a class="src" href="${esc(s.url || '#about')}" title="${esc(s.note)}">${n}${esc(s.tag)}</a>`; }
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+async function boot() {
+  setMode('dark');
+  try { const r = await fetch('data/atlas.json', {cache: 'no-store'}); D = await r.json(); }
+  catch (e) { $('main').innerHTML = '<p>The data file could not be loaded. Reload the page to try again.</p>'; return; }
+  D.people.forEach(p => BY[p.id] = p);
+  D.milUnits = D.milUnits || []; D.firms = D.firms || []; D.firmKinds = D.firmKinds || [];
+  ST.date = today();
+  $('foot').innerHTML = `Data as of ${esc(fmt(D.meta.asOf))}. ${D.meta.counts.current} current officials, ${D.meta.counts.total} people in all. Every post is tied to a source.<br>Compiled by Jody Segar. © 2026 Jody Segar. Text and data licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>. <a href="#changes">Changes</a> · <a href="#about">About</a>`;
+  setupSearch(); bindGlobal();
+  window.addEventListener('hashchange', route);
+  route();
+}
+function setMode(m) { document.documentElement.setAttribute('data-mode', m); $('modebtn').innerHTML = m === 'dark' ? `<svg class="mi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="mt">Light mode</span>` : `<svg class="mi" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="mt">Dark mode</span>`; }
+
+const VIEWS = {chart: 'chart', org: 'chart', rings: 'chart', people: 'people', index: 'people', connections: 'chart', network: 'chart', changes: 'changes', about: 'about'};
+let rendered = false;
+function route() {
+  const h = (location.hash || '#chart').slice(1);
+  if (h.startsWith('p-') && BY[h.slice(2)]) { if (!rendered) render(); if (ST.person !== h.slice(2)) ST.tab = 'profile'; openDrawer(BY[h.slice(2)]); return; }
+  closeDrawer();
+  const v = VIEWS[h] || 'chart';
+  if (h === 'rings') ST.mode = 'rings';
+  if (v !== ST.view || !rendered) { ST.view = v; render(); window.scrollTo(0, 0); }
+}
+function render() {
+  rendered = true; PN = null;
+  const v = ST.view, m = $('main');
+  document.querySelectorAll('[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  m.innerHTML = v === 'people' ? viewPeople() : v === 'changes' ? viewChanges() : v === 'about' ? viewAbout() : viewChart();
+  if (v === 'chart' && ST.tlOpen) bindTimeline();
+  if (v === 'chart' && ST.mode === 'chart' && ST.branch === 'prov' && isNow()) drawMap();
+}
+
+/* ---------- chart ---------- */
+function monthsBetween(a, b) { const [y1, m1] = a.split('-').map(Number), [y2, m2] = b.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1); }
+function addMonths(a, n) { let [y, m] = a.split('-').map(Number); m += n; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; return y + '-' + String(m).padStart(2, '0'); }
+const TL0 = '2012-11';
+function timelineBlock() {
+  const n = monthsBetween(TL0, today()), cur = monthsBetween(TL0, ST.date);
+  const marks = [['2012-11', '18th Congress'], ['2017-10', '19th'], ['2022-10', '20th']];
+  return `<div class="card tl"><div class="titlebar" style="margin:0"><span class="muted small">Showing <b id="tlv" style="color:var(--ink)">${esc(fmt(ST.date))}</b></span></div>
+  <label class="sr" for="tlr">Date</label><input type="range" id="tlr" min="0" max="${n}" value="${cur}">
+  <div class="ticks">${marks.map(([d, l], i) => `<span style="left:${(monthsBetween(TL0, d) / n * 100).toFixed(2)}%${i === 0 ? ';transform:none' : ''}">${l}, ${d.slice(0, 4)}</span>`).join('')}<span style="left:100%;transform:translateX(-100%)">Today</span></div></div>`;
+}
+function bindTimeline() {
+  const r = $('tlr'); if (!r) return;
+  r.addEventListener('input', () => { $('tlv').textContent = fmt(addMonths(TL0, +r.value)); });
+  r.addEventListener('change', () => { ST.date = addMonths(TL0, +r.value); render(); const x = $('tlr'); if (x) x.focus(); });
+}
+const INSTITUTION = {'xi-jinping': 'General Secretary; CMC Chairman; President', 'li-qiang': 'Premier, State Council', 'zhao-leji': 'Chairman, NPC Standing Committee', 'wang-huning': 'Chairman, CPPCC', 'cai-qi': 'First Secretary, Secretariat', 'ding-xuexiang': 'Executive Vice Premier', 'li-xi': 'Secretary, CCDI'};
+function viewChart() {
+  const d = ST.date, now = isNow();
+  let h = `<div class="titlebar bar"><span class="muted small">${now ? 'As of ' + esc(fmt(D.meta.asOf)) : 'Showing ' + esc(fmt(d))}</span><span class="grow"></span>
+  <button type="button" class="btn" data-act="tl" aria-expanded="${ST.tlOpen}">${ST.tlOpen ? 'Hide timeline' : 'Earlier dates'}</button>
+  <div class="seg" role="group" aria-label="Layout"><button type="button" data-layout="chart" aria-pressed="${ST.mode === 'chart'}">Chart</button><button type="button" data-layout="rings" aria-pressed="${ST.mode === 'rings'}">Rings</button></div></div>`;
+  if (ST.tlOpen) h += timelineBlock();
+  if (now && ST.mode !== 'rings') h += latestStrip();
+  if (!now) h += `<div class="banner"><span><b>${esc(fmt(d))}</b>: top bodies only.</span><span class="grow"></span><button type="button" class="btn primary" data-act="now">Back to today</button></div>`;
+  if (ST.mode === 'rings') return h + (window.matchMedia('(max-width:700px)').matches ? viewTiers() : viewRings());
+  const pbsc = members('PBSC', d), pb = members('PB', d).filter(x => !inPBSC(x.p, d)), cmc = members('CMC', d);
+  h += `<div class="eyebrow" style="margin-top:4px">Politburo Standing Committee <span class="zh">中央政治局常委</span></div><div class="pbsc">`;
+  pbsc.forEach(({p, m}) => { h += `<a class="pcard" href="${plink(p)}"><span class="n">NO. ${m.rank}</span><b>${esc(p.name)}</b><span class="zh">${esc(p.zh)}</span><span class="r">${esc(now ? (INSTITUTION[p.id] || shortPost(p)) : (m.role || ''))}</span></a>`; });
+  h += `</div><div class="eyebrow">Other Politburo members <span class="zh">中央政治局</span> <span style="text-transform:none;letter-spacing:0;font-weight:400">${pb.length + pbsc.length} in all</span></div><div class="pbgrid">${pb.map(({p}) => `<a class="mcard" href="${plink(p)}"><span class="h"><b>${esc(p.name)}</b> <span class="zh">${esc(p.zh)}</span></span>${now ? `<span class="t">${esc(shortPost(p))}</span>` : ''}</a>`).join('')}</div>`;
+  if (!now) {
+    h += `<div class="eyebrow">Central Military Commission <span class="zh">中央军委</span></div><div class="chips">${cmc.map(({p, m}) => chip(p, m.rank === 1 ? 'Chairman' : (m.role && /Vice/.test(m.role)) || m.rank === 2 || m.rank === 3 ? 'Vice Chairman' : 'Member')).join('')}</div>`;
+    return h;
+  }
+  const P = D.people.filter(current), n = s => P.filter(p => p.sector === s).length;
+  const ccN = D.people.filter(p => inBody(p, 'CC', d)).length;
+  const BR = [['center', 'Party center', n('party')], ['state', 'State Council', n('state')], ['military', 'Military', n('military')], ['npc', 'Legislature and courts', n('legislature') + n('judiciary')], ['prov', 'Provinces', n('province')], ['firms', 'State firms and banks', n('soe')], ['cc', 'Central Committee', ccN]];
+  h += `<div class="branches" role="group" aria-label="Branch">${BR.map(([k, l, c]) => `<button type="button" class="branch" data-branch="${k}" aria-pressed="${k === ST.branch}">${l}<span class="c">${c}</span></button>`).join('')}</div>`;
+  h += `<div id="branch">${({center: brCenter, state: brState, military: brMilitary, npc: brNpc, prov: brProv, firms: brFirms, cc: brCC}[ST.branch] || brCenter)()}</div>`;
+  return h;
+}
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ld = d => { const p = String(d || '').split('-'); return p[1] ? MON[+p[1] - 1] + ' ' + p[0] : p[0]; };
+const shortDate = d => { const p = String(d).split('-'); return p[1] ? MON[+p[1] - 1] + (p[2] ? ' ' + (+p[2]) : ' ' + p[0]) : p[0]; };
+function latestStrip() {
+  const all = D.changes.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const cut = (() => { const t = new Date(D.meta.asOf + 'T00:00:00'); t.setDate(t.getDate() - 14); return t.toISOString().slice(0, 10); })();
+  let L = all.filter(c => c.date.length === 10 && c.date >= cut).slice(0, 5); if (L.length < 3) L = all.slice(0, 3);
+  const items = L.map(c => { const p = c.ids.map(id => BY[id]).find(Boolean);
+    return `<a class="li" href="${p ? plink(p) : '#changes'}"><span class="ld">${esc(shortDate(c.date))}</span><span>${esc(c.text)}</span></a>`; }).join('');
+  return `<details class="latest" id="latest"${ST.latestOpen ? ' open' : ''}><summary><b>Latest changes</b><span class="lc">${L.length}</span><span class="lp"><span class="ld">${esc(shortDate(L[0].date))}</span> ${esc(L[0].text)}</span><span class="chev" aria-hidden="true"></span></summary><div class="lb">${items}<a class="lall small" href="#changes">All changes</a></div></details>`;
+}
+const row = (l, r) => `<div class="row"><span>${l}</span><span class="rr">${r}</span></div>`;
+const byRank = (a, b) => rankKey(a) - rankKey(b) || a.name.localeCompare(b.name);
+function postRows(list) { return list.map(p => row(esc(p.posts[0].title) + (p.posts[0].since ? ` <span class="muted small">since ${esc(fmt(p.posts[0].since))}</span>` : ''), pl(p) + qTag(p.posts[0]))).join(''); }
+function verifyCard(list) {
+  if (!list.length) return '';
+  return `<div class="card" style="margin-top:16px"><h2>Current post being verified <span class="tag warn" data-help="verify">${list.length}</span></h2><div class="rows">${list.sort((a, b) => a.name.localeCompare(b.name)).map(p => row(pl(p), `<span class="muted">${p.elected ? 'In 2022: ' + esc(p.elected) : 'Central Committee member'}</span>`)).join('')}</div></div>`;
+}
+function others(sectors, shown, title) {
+  const rest = D.people.filter(p => current(p) && sectors.includes(p.sector) && !shown.has(p.id));
+  const ver = rest.filter(p => p.posts.length).sort(byRank), unv = rest.filter(p => !p.posts.length && !p.noPost), np = rest.filter(p => !p.posts.length && p.noPost);
+  return (ver.length ? `<div class="card" style="margin-top:16px"><h2>${title}</h2><div class="rows">${postRows(ver)}</div></div>` : '') + (np.length && sectors.includes('province') ? `<div class="card" style="margin-top:16px"><h2>Left office, no new post recorded <span class="tag" data-help="nopost">${np.length}</span></h2><div class="rows">${np.sort((a, b) => a.name.localeCompare(b.name)).map(p => row(pl(p), `<span class="muted">${esc(p.noPost)}</span>`)).join('')}</div></div>` : np.length ? `<p class="muted small npnote">${np.length === 1 ? 'One official' : np.length + ' officials'} in this branch left office with no new post recorded. <a href="#people" data-act="nopost">See the list</a></p>` : '') + verifyCard(unv);
+}
+function brCenter() {
+  const d = ST.date, shown = new Set(members('PBSC', d).map(x => x.p.id));
+  const sec = members('SEC', d).map(x => x.p);
+  const organs = D.people.filter(p => current(p) && p.sector === 'party' && !shown.has(p.id) && p.posts.length).sort(byRank);
+  organs.forEach(p => shown.add(p.id)); sec.forEach(p => shown.add(p.id));
+  return `<div class="cols"><div class="card"><h2>Secretariat <span class="zh">中央书记处</span></h2><div class="rows">${sec.map(p => row(pl(p), `<span class="muted">${esc(shortPost(p))}</span>`)).join('')}</div></div>
+  <div class="card"><h2>Central party organs</h2><div class="rows">${postRows(organs)}</div></div></div>` + others(['party'], shown, 'Other party officials');
+}
+function brState() {
+  const A = id => BY[id], shown = new Set();
+  const pick = ids => ids.map(A).filter(p => p && current(p));
+  const prem = pick(['li-qiang']), vps = pick(['ding-xuexiang', 'he-lifeng', 'zhang-guoqing', 'liu-guozhong']), sc = pick(['wang-xiaohong', 'wu-zhenglong', 'shen-yiqin']), vp = pick(['han-zheng']);
+  const rx = /^(Minister of|Chairman, National Development|Director, National Health|Director, National Ethnic|Governor, People's Bank|Auditor-General)/;
+  const mins = [];
+  D.people.filter(current).forEach(p => p.posts.forEach(x => { if (rx.test(x.title)) mins.push({t: x.title, p}); }));
+  D.inst.vacant.forEach(v => mins.push({t: v.org, vac: v}));
+  mins.sort((a, b) => a.t.localeCompare(b.t));
+  [...prem, ...vps, ...sc, ...vp].forEach(p => shown.add(p.id)); mins.forEach(x => x.p && shown.add(x.p.id));
+  return `<div class="cols"><div class="card"><h2>State Council leadership <span class="zh">国务院</span></h2>
+  <h3>Premier</h3><div class="chips">${prem.map(p => chip(p)).join('')}</div>
+  <h3>Vice premiers</h3><div class="chips">${vps.map(p => chip(p)).join('')}</div>
+  <h3>State councilors</h3><div class="chips">${sc.map(p => chip(p, p.id === 'wu-zhenglong' ? 'also Secretary-General' : '')).join('')}</div>
+  ${vp.length ? `<h3>Vice President of the PRC</h3><div class="chips">${vp.map(p => chip(p)).join('')}</div>` : ''}</div>
+  <div class="card"><h2>Ministries and commissions</h2><div class="rows">${mins.map(x => x.vac ? row(esc(x.t), `<span class="vacant" title="${esc(x.vac.note)}">Vacant since ${esc(fmt(x.vac.since))}</span>${srcTag(x.vac.src)}`) : row(esc(x.t), pl(x.p))).join('')}</div></div></div>` + others(['state'], new Set([...shown, ...D.people.filter(p => p.sector === 'state' && p.posts[0] && /^(Vice |Deputy |Executive Vice |Executive Deputy )/.test(p.posts[0].title) && !D.meta.viceComplete).map(p => p.id)]), 'Other State Council and central officials');
+}
+function brNpc() {
+  const shown = new Set(['zhao-leji', 'wang-huning']);
+  const cur = D.people.filter(current);
+  const vc = cur.filter(p => p.posts.some(x => /Vice Chairman.*NPC/.test(x.title))), cp = cur.filter(p => p.posts.some(x => /Vice Chairman, CPPCC/.test(x.title))), jud = cur.filter(p => p.sector === 'judiciary' && p.posts.length);
+  [...vc, ...cp, ...jud].forEach(p => shown.add(p.id));
+  return `<div class="cols"><div class="card"><h2>NPC Standing Committee <span class="zh">全国人大常委会</span></h2><div class="chips">${chip(BY['zhao-leji'], 'Chairman')}${vc.map(p => chip(p, p.party !== 'CCP' ? 'non-CCP' : '')).join('')}</div></div>
+  <div class="card"><h2>CPPCC National Committee <span class="zh">全国政协</span></h2><div class="chips">${chip(BY['wang-huning'], 'Chairman')}${cp.map(p => chip(p)).join('')}</div>
+  <h3>Supreme Court and Procuratorate</h3><div class="rows">${postRows(jud)}</div></div></div>` + others(['legislature', 'judiciary'], shown, 'Other officials');
+}
+function brProv() {
+  const groups = [['m', 'Municipalities', '直辖市'], ['p', 'Provinces', '省'], ['a', 'Autonomous regions', '自治区']], shown = new Set();
+  const cell = ps => ps.length ? ps.map(p => { shown.add(p.id); return `<div>${pl(p)}${p.status === 'designate' ? ' <span class="tag warn">Designate</span>' : ''}</div>`; }).join('') : '<span class="vacant">Vacant</span>';
+  const body = groups.map(([k, l, z]) => `<tr><th colspan="3" style="padding-top:16px">${l} <span class="zh" style="letter-spacing:0;font-weight:500">${z}</span></th></tr>` + D.provinces.filter(v => v.kind === k).map(v => {
+    const f = r => D.people.filter(p => p.prov === v.code && p.provRole === r && current(p));
+    return `<tr><td><b>${esc(v.en)}</b> <span class="zh muted">${esc(v.zh)}</span></td><td>${cell(f('sec'))}</td><td>${cell(f('gov'))}</td></tr>`; }).join('')).join('');
+  return `<div class="card mapcard"><div id="cnmap" class="cnmap"><p class="muted small">Loading map…</p></div><div id="provinfo" class="provinfo"></div></div><div class="card" style="margin-top:16px"><h2>Provincial-level units <span class="zh">省级行政区</span></h2><div class="scroll"><table class="prov"><thead><tr><th>Unit</th><th>Party secretary</th><th>Governor, mayor or chairman</th></tr></thead><tbody>${body}</tbody></table></div></div>` + others(['province'], shown, 'Other provincial officials');
+}
+function brFirms() {
+  const shown = new Set();
+  const cards = D.firmKinds.map(k => { const fs = D.firms.filter(f => f.kind === k.code); if (!fs.length) return '';
+    return `<div class="card"><h2>${esc(k.en)}</h2><div class="rows">${fs.map(f => {
+      const ps = D.people.filter(p => (p.firms || []).some(x => x.code === f.code));
+      const cur = ps.filter(p => current(p) && p.firms.find(x => x.code === f.code).role !== 'former'), old = ps.filter(p => !cur.includes(p));
+      cur.forEach(p => shown.add(p.id));
+      const who = cur.map(p => `<div>${pl(p)} <span class="muted small">${esc(p.posts[0] ? p.posts[0].title.split(',')[0] : '')}</span></div>`).join('') + old.map(p => `<div class="gone small">Earlier: ${pl(p)} <span class="tag alert">${esc(statusLabel(p))}</span></div>`).join('');
+      return row(`${esc(f.en)}<br><span class="zh muted small">${esc(f.zh)}</span>`, who || '<span class="vacant">Not yet recorded</span>'); }).join('')}</div></div>`; }).join('');
+  return `<div class="cols">${cards}</div>` + others(['soe'], shown, 'Other state-firm leaders');
+}
+const ROLE = {vc: 0, head: 1, cdr: 1, pc: 2, dep: 3, other: 4, former: 9};
+function unitPeople(code) {
+  const ps = D.people.filter(p => p.mil && p.mil.unit === code);
+  return {cur: ps.filter(p => current(p) && p.mil.role !== 'former').sort((a, b) => ROLE[a.mil.role] - ROLE[b.mil.role] || a.name.localeCompare(b.name)), gone: ps.filter(p => !current(p) || p.mil.role === 'former')};
+}
+function unitWho(u, shown) {
+  const {cur, gone} = unitPeople(u.code);
+  cur.forEach(p => shown.add(p.id)); gone.forEach(p => shown.add(p.id));
+  let s = cur.map(p => `<div>${pl(p)} <span class="muted small">${esc(p.posts[0] ? p.posts[0].title.split(/[,;]/)[0] : '')}</span> ${qTag(p.posts[0])}</div>`).join('');
+  if (!cur.some(p => ['head', 'cdr', 'vc'].includes(p.mil.role)) && !u.note) s = '<span class="vacant">Leadership not yet recorded</span>' + s;
+  if (u.note) s += `<div class="muted small">${esc(u.note)} ${u.src ? srcTag(u.src) : ''}</div>`;
+  if (ST.showGone) s += gone.map(p => `<div class="gone small">Earlier: ${pl(p)} ${stTag(p, p.status === 'unclear' ? 'warn' : 'alert')}</div>`).join('');
+  return s;
+}
+function brMilitary() {
+  const d = ST.date, shown = new Set(), cmc = members('CMC', d);
+  cmc.forEach(x => shown.add(x.p.id));
+  const kinds = k => D.milUnits.filter(u => k.includes(u.kind));
+  const goneN = D.people.filter(p => p.sector === 'military' && !current(p) && (p.statusDate || '') >= '2023' || (p.sector === 'military' && p.status === 'unclear')).length;
+  const unitCard = u => `<div class="card"><h2>${esc(u.en)} <span class="zh">${esc(u.zh)}</span></h2><div class="rr" style="display:flex;flex-direction:column;gap:6px;font-size:14px">${unitWho(u, shown)}</div></div>`;
+  let h = `<div class="titlebar"><span class="grow"></span><label class="small muted" style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="showgone"${ST.showGone ? ' checked' : ''}> Show earlier officers (${goneN})</label></div>`;
+  h += `<div class="cols"><div class="card"><h2>Central Military Commission <span class="zh">中央军委</span></h2><div class="rows">${cmc.map(({p, m}) => row(m.rank === 1 ? 'Chairman' : 'Vice Chairman', pl(p))).join('')}</div>
+  ${D.inst.cmcVacant ? `<div class="chips" style="margin-top:12px">${Array.from({length: D.inst.cmcVacant}, () => '<span class="slot">Vacant seat</span>').join('')}</div><p class="muted small" style="margin-top:10px">${D.inst.cmcVacant} of 7 seats are empty after the removals of 2023 to 2026. ${srcTag('mship_cmc')}</p>` : ''}</div>
+  <div class="card"><h2>Theater commands <span class="zh">战区</span></h2><div class="rows">${kinds(['theater']).map(u => row(`${esc(u.en)}<br><span class="zh muted small">${esc(u.zh)}</span>`, unitWho(u, shown))).join('')}</div></div></div>`;
+  h += `<div class="cols" style="margin-top:16px"><div class="card"><h2>Commission departments <span class="zh">军委机关</span></h2><div class="rows">${kinds(['cmc']).map(u => row(`${esc(u.en)}<br><span class="zh muted small">${esc(u.zh)}</span>`, unitWho(u, shown))).join('')}</div></div>
+  <div class="card"><h2>Services and arms <span class="zh">军兵种</span></h2><div class="rows">${kinds(['service', 'arm', 'pap']).map(u => row(`${esc(u.en)}<br><span class="zh muted small">${esc(u.zh)}</span>`, unitWho(u, shown))).join('')}</div></div></div>`;
+  h += others(['military'], shown, 'Other officers');
+  if (ST.showGone) { const rest = D.people.filter(p => p.sector === 'military' && !current(p) && !shown.has(p.id));
+    if (rest.length) h += `<div class="card" style="margin-top:16px"><h2>Other officers removed or retired</h2><div class="rows">${rest.sort((a, b) => (b.statusDate || '').localeCompare(a.statusDate || '')).map(p => row(pl(p) + ` <span class="tag ${['retired', 'deceased', 'former'].includes(p.status) ? '' : 'alert'}">${esc(statusLabel(p))}</span>`, `<span class="muted">${esc(postText(p))}</span>`)).join('')}</div></div>`; }
+  return h;
+}
+let MAP = null;
+function provInfo(code) {
+  const v = D.provinces.find(x => x.code === code); if (!v) return '';
+  const f = r => D.people.filter(p => p.prov === code && p.provRole === r && current(p));
+  const who = (l, ps) => `<div class="pi"><span class="muted small">${l}</span>${ps.length ? ps.map(p => `<div>${pl(p)}${p.status === 'designate' ? ' <span class="tag warn">Designate</span>' : ''}</div><div class="muted small">${esc(postText(p))}${p.posts[0] && p.posts[0].since ? ', since ' + esc(fmt(p.posts[0].since)) : ''}</div>`).join('') : '<div class="vacant">Vacant</div>'}</div>`;
+  const kind = {m: 'Municipality', p: 'Province', a: 'Autonomous region'}[v.kind] || '';
+  return `<h2>${esc(v.en)} <span class="zh">${esc(v.zh)}</span></h2><div class="muted small" style="margin:-6px 0 12px">${kind}</div>${who('Party secretary', f('sec'))}${who(v.kind === 'm' ? 'Mayor' : v.kind === 'a' ? 'Chairman' : 'Governor', f('gov'))}`;
+}
+async function drawMap() {
+  const box = $('cnmap'); if (!box) return;
+  if (!MAP) { try { MAP = await (await fetch('data/china-map.json')).json(); } catch (e) { box.innerHTML = '<p class="muted small">The map could not be loaded.</p>'; return; } }
+  if (!$('cnmap')) return;
+  ST.prov = ST.prov || 'BJ';
+  const name = c => (D.provinces.find(v => v.code === c) || {}).en || '';
+  $('cnmap').innerHTML = `<svg viewBox="-6 -6 ${MAP.w + 12} ${MAP.h + 12}" role="img" aria-label="Map of China's provincial-level units">${MAP.units.map(u => u.code
+    ? `<path class="pu${u.code === ST.prov ? ' on' : ''}" d="${u.d}" data-prov="${u.code}" data-tip="${esc(name(u.code))}" tabindex="0" role="button" aria-label="${esc(name(u.code))}"></path>`
+    : `<path class="pu off" d="${u.d}"></path>`).join('')}</svg>`;
+  $('provinfo').innerHTML = provInfo(ST.prov);
+}
+function brCC() {
+  const d = ST.date, all = D.people.filter(p => p.mem.some(m => m.body === 'CC'));
+  const sit = all.filter(p => inBody(p, 'CC', d)), ok = sit.filter(current), odd = sit.filter(p => !current(p)), out = all.filter(p => !inBody(p, 'CC', d));
+  const alts = D.people.filter(p => isAlt(p, d)), altOk = alts.filter(current), altOdd = alts.filter(p => !current(p));
+  const altOut = D.people.filter(p => p.mem.some(m => m.body === 'CCA') && !isAlt(p, d) && !p.mem.some(m => m.body === 'CC'));
+  const names = L => `<div class="namecols">${L.sort((a, b) => a.name.localeCompare(b.name)).map(p => `<a href="${plink(p)}"><span class="dot" style="background:${col(p.sector)}"></span><span><b>${esc(p.name)}</b> <span class="zh">${esc(p.zh)}</span></span></a>`).join('')}</div>`;
+  return `<div class="card"><h2>20th Central Committee, sitting members <span class="tag">${ok.length}</span></h2><div class="legend" style="margin-bottom:12px">${Object.keys(SECT).filter(s => s !== 'judiciary').map(s => `<span><span class="dot" style="background:${col(s)}"></span>${SECT[s]}</span>`).join('')}</div>${names(ok)}</div>
+  ${odd.length ? `<div class="card" style="margin-top:16px"><h2>Still listed, but out of public view or under investigation <span class="tag warn">${odd.length}</span></h2>${names(odd)}</div>` : ''}
+  <div class="card" style="margin-top:16px"><h2>Alternate members <span class="zh">候补委员</span> <span class="tag">${altOk.length}</span></h2><p class="muted small" style="margin-bottom:10px">171 elected in 2022. Alternates fill full seats as they fall vacant, in ballot order.</p>${names(altOk)}${altOdd.length ? `<h3>Out of public view or under investigation</h3>${names(altOdd)}` : ''}</div>
+  <div class="card" style="margin-top:16px"><h2>Expelled or removed since 2022 <span class="tag alert">${out.length + altOut.length}</span></h2>${names(out.concat(altOut))}</div>`;
+}
+
+/* ---------- rings ---------- */
+function viewTiers() {
+  const d = ST.date, now = isNow();
+  const pbsc = members('PBSC', d).map(x => x.p), pb = members('PB', d).map(x => x.p).filter(p => !pbsc.includes(p)), inner = new Set([...pbsc, ...pb]);
+  const lead = pbsc[0], outer = now ? D.people.filter(p => current(p) && !inner.has(p) && p.sector !== 'unassigned') : [];
+  const g = {}; outer.forEach(p => (g[secKey(p)] = g[secKey(p)] || []).push(p));
+  const LBL = {party: 'Party center', state: 'State Council', legislature: 'Legislature and courts', province: 'Provinces', soe: 'State firms', military: 'Military'};
+  return `<div class="tiers">${lead ? `<a class="tcore" href="${plink(lead)}"><span class="zh">${esc(lead.zh)}</span><b>${esc(lead.name)}</b></a>` : ''}
+  <div class="tier"><div class="tl2">Standing Committee</div><div class="chips">${pbsc.slice(1).map(p => chip(p)).join('')}</div></div>
+  <div class="tier"><div class="tl2">Politburo</div><div class="chips">${pb.map(p => chip(p)).join('')}</div></div>
+  ${outer.length ? `<div class="tier"><div class="tl2">Everyone else, by branch</div>${WORDER.filter(k => g[k]).map(k => `<div class="tb"><span class="small" style="color:${col(k)}">${LBL[k]} <span class="muted">${g[k].length}</span></span><div class="dots">${g[k].sort(byRank).map(p => `<a href="${plink(p)}" title="${esc(p.name + ' ' + p.zh)}" style="background:${col(k)}"></a>`).join('')}</div></div>`).join('')}</div>` : ''}</div>`;
+}
+const WORDER = ['party', 'state', 'legislature', 'province', 'soe', 'military'];
+const secKey = p => p.sector === 'judiciary' ? 'legislature' : (WORDER.includes(p.sector) ? p.sector : 'party');
+function viewRings() {
+  const d = ST.date, now = isNow(), C = 500;
+  const pbsc = members('PBSC', d).map(x => x.p), pb = members('PB', d).map(x => x.p).filter(p => !pbsc.includes(p));
+  const lead = pbsc[0], ring1 = pbsc.slice(1), inner = new Set([...pbsc, ...pb]);
+  const outer = now ? D.people.filter(p => current(p) && !inner.has(p)) : members('CMC', d).map(x => x.p).filter(p => !inner.has(p));
+  const cnt = {}; WORDER.forEach(k => cnt[k] = 0); [...outer, ...pb, ...ring1].forEach(p => cnt[secKey(p)]++);
+  const gap = 4, min = 30, tot = WORDER.reduce((s, k) => s + Math.sqrt(cnt[k] || 1), 0), free = 360 - WORDER.length * (gap + min);
+  const W = {}; let a = -180;
+  WORDER.forEach(k => { const w = min + free * Math.sqrt(cnt[k] || 1) / tot; W[k] = [a + gap / 2, a + gap / 2 + w]; a += w + gap; });
+  const rad = x => x * Math.PI / 180;
+  const place = (arr, r) => { const g = {}; arr.forEach(p => (g[secKey(p)] = g[secKey(p)] || []).push(p)); const out = [];
+    Object.entries(g).forEach(([s, ps]) => { const [a0, a1] = W[s]; ps.forEach((p, i) => { const t = rad(a0 + (a1 - a0) * (i + .5) / ps.length); out.push({p, x: C + r * Math.cos(t), y: C + r * Math.sin(t)}); }); });
+    return out; };
+  const band = arr => { const g = {}; arr.slice().sort(byRank).forEach(p => (g[secKey(p)] = g[secKey(p)] || []).push(p)); const out = [];
+    Object.entries(g).forEach(([s, ps]) => { const [a0, a1] = W[s]; let i = 0, r = 380;
+      while (i < ps.length) { const cap = Math.max(1, Math.floor(rad(a1 - a0) * r / 15)), n = Math.min(cap, ps.length - i);
+        for (let j = 0; j < n; j++) { const t = rad(a0 + (a1 - a0) * (j + .5) / n); out.push({p: ps[i + j], x: C + r * Math.cos(t), y: C + r * Math.sin(t)}); }
+        i += n; r += 17; } });
+    return out; };
+  const pill = ({p, x, y, w}, strong) => `<a href="${plink(p)}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="${w.toFixed(1)}" height="32" rx="16" fill="var(--panel)" stroke="${col(p.sector)}" stroke-width="${strong ? 2 : 1.2}"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14" fill="var(--ink)"><tspan font-weight="${strong ? 700 : 500}">${esc(p.name)}</tspan>${strong ? ` <tspan font-family="Noto Serif SC">${esc(p.zh)}</tspan>` : ''}</text></a>`;
+  const dot = ({p, x, y}) => `<a href="${plink(p)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${col(p.sector)}" stroke="var(--bg)" stroke-width="1.5" data-tip="${esc(p.name + ' ' + p.zh + ' · ' + postText(p))}"/></a>`;
+  let s = `<svg viewBox="-80 -50 1160 1100" role="img" aria-label="Rings of power: distance from the center shows rank" style="width:100%;max-height:calc(100vh - 150px);display:block;margin:0 auto">`;
+  [170, 280, 365].forEach(r => s += `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="var(--line)"/>`);
+  const LBL = {party: 'PARTY CENTER', state: 'STATE COUNCIL', legislature: 'LEGISLATURE AND COURTS', province: 'PROVINCES', soe: 'STATE FIRMS', military: 'MILITARY'};
+  WORDER.forEach(k => { const [a0, a1] = W[k], t = rad((a0 + a1) / 2), x = C + 520 * Math.cos(t), y = C + 520 * Math.sin(t), b = rad(a0 - gap / 2);
+    s += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="${col(k)}">${LBL[k]}</text><line x1="${C + 110 * Math.cos(b)}" y1="${C + 110 * Math.sin(b)}" x2="${C + 480 * Math.cos(b)}" y2="${C + 480 * Math.sin(b)}" stroke="var(--line)" stroke-dasharray="3 6"/>`; });
+  band(outer).forEach(o => s += dot(o));
+  const pills = [...place(ring1, 170).map(o => ({...o, strong: true})), ...place(pb, 280).map(o => ({...o, strong: false}))];
+  pills.forEach(o => { o.w = Math.max(o.p.name.length * 8 + (o.strong && o.p.zh ? o.p.zh.length * 14 : 0) + 30, 84); o.r = Math.hypot(o.x - C, o.y - C); o.a = Math.atan2(o.y - C, o.x - C); });
+  for (let it = 0; it < 240; it++) { let moved = false;
+    for (let i = 0; i < pills.length; i++) for (let j = i + 1; j < pills.length; j++) { const A = pills[i], B = pills[j];
+      if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 + 6 && Math.abs(A.y - B.y) < 38) { const o = A.strong === B.strong ? (A.a >= B.a ? A : B) : (A.strong ? B : A);
+        o.a += 0.012; const q = o === A ? B : A; if (A.strong === B.strong) q.a -= 0.012;
+        [o, q].forEach(z => { z.x = C + z.r * Math.cos(z.a); z.y = C + z.r * Math.sin(z.a); }); moved = true; } }
+    if (!moved) break; }
+  pills.forEach(o => s += pill(o, o.strong));
+  if (lead) s += `<a href="${plink(lead)}"><circle cx="${C}" cy="${C}" r="62" fill="var(--red)"/><text x="${C}" y="${C - 2}" text-anchor="middle" font-size="22" font-weight="700" font-family="Noto Serif SC" fill="var(--onred)">${esc(lead.zh)}</text><text x="${C}" y="${C + 20}" text-anchor="middle" font-size="12" fill="var(--onred)">${esc(lead.name)}</text></a>`;
+  return s + '</svg>';
+}
+
+/* ---------- ties (shown in profiles) ---------- */
+function neighbors(id) { return D.ties.filter(t => t.a === id || t.b === id).map(t => ({t, o: BY[t.a === id ? t.b : t.a]})).filter(x => x.o); }
+
+/* ---------- people ---------- */
+const FILTERS = [['all', 'All current'], ['pbsc', 'Standing Committee'], ['pb', 'Politburo'], ['cc', 'Central Committee'], ['cca', 'Central Committee alternates'], ['party', 'Party center'], ['state', 'State Council'], ['military', 'Military'], ['legislature', 'Legislature and courts'], ['province', 'Provinces'], ['soe', 'State firms and banks']];
+const FILTERS2 = [['removed', 'Removed or out of view'], ['former', 'Retired or left office'], ['us', 'Spent time in the US'], ['verify', 'Post being verified'], ['nopost', 'Left office, no new post']];
+function rankKey(p) { const d = today(); const m = p.mem.find(x => x.body === 'PBSC' && active(x, d)); if (m) return m.rank; if (inPB(p, d)) return 10;
+  const o = {party: 20, military: 25, state: 30, legislature: 40, judiciary: 45, province: 60, soe: 70}; return (o[p.sector] || 80) + (p.provRole === 'gov' ? 1 : 0) + (p.posts.length ? 0 : 5); }
+function viewPeople() {
+  const d = today(), f = ST.filter;
+  let L = D.people.filter(p => {
+    if (f === 'us') return p.us && p.us.length;
+    if (f === 'removed') return ['expelled', 'investigation', 'unclear', 'removed'].includes(p.status);
+    if (f === 'former') return ['retired', 'deceased', 'former'].includes(p.status);
+    if (!current(p)) return false;
+    if (f === 'all') return true; if (f === 'pbsc') return inPBSC(p, d); if (f === 'pb') return inPB(p, d); if (f === 'cc') return inBody(p, 'CC', d); if (f === 'cca') return isAlt(p, d);
+    if (f === 'verify') return !p.posts.length && !p.noPost;
+    if (f === 'nopost') return !p.posts.length && p.noPost;
+    if (f === 'legislature') return p.sector === 'legislature' || p.sector === 'judiciary';
+    return p.sector === f;
+  });
+  const A = ST.age || 'any', AB = {'70': [70, 999], '65': [65, 69], '60': [60, 64], '55': [55, 59], 'u55': [0, 54]};
+  if (A !== 'any') L = L.filter(p => { const a = age27(p); return a !== null && a >= AB[A][0] && a <= AB[A][1]; });
+  const S = ST.sort;
+  L = L.slice().sort((a, b) => S === 'name' ? a.name.localeCompare(b.name) : S === 'age' ? (a.born || '9999').localeCompare(b.born || '9999') || a.name.localeCompare(b.name) : S === 'young' ? (b.born || '0000').localeCompare(a.born || '0000') || a.name.localeCompare(b.name) : rankKey(a) - rankKey(b) || a.name.localeCompare(b.name));
+  const op = ([k, l]) => `<option value="${k}"${k === f ? ' selected' : ''}>${l}</option>`;
+  const nv = D.people.filter(p => current(p) && !p.posts.length && !p.noPost).length;
+  return `<div class="titlebar bar"><label class="sr" for="flt">Show</label><select id="flt" class="menu">${FILTERS.map(op).join('')}<optgroup label="Other lists">${FILTERS2.filter(x => x[0] !== 'verify' || nv || f === 'verify').map(op).join('')}</optgroup></select>
+  <label class="sr" for="sort">Order</label><select id="sort" class="menu"><option value="rank"${S === 'rank' ? ' selected' : ''}>By rank</option><option value="name"${S === 'name' ? ' selected' : ''}>By name</option><option value="age"${S === 'age' ? ' selected' : ''}>Oldest first</option><option value="young"${S === 'young' ? ' selected' : ''}>Youngest first</option></select>
+  <label class="sr" for="agef">Age at end of 2027</label><select id="agef" class="menu"><option value="any">Any age</option>${[['70', '70 or older'], ['65', '65 to 69'], ['60', '60 to 64'], ['55', '55 to 59'], ['u55', 'Under 55']].map(([k, l]) => `<option value="${k}"${k === A ? ' selected' : ''}>${l} at end of 2027</option>`).join('')}</select>
+  <span class="grow"></span><span class="muted small">${L.length} people</span></div>
+  <div class="grid">${L.map(p => { const st = statusLabel(p);
+    const body = inPBSC(p, d) ? 'Standing Committee' : inPB(p, d) ? 'Politburo' : '';
+    return `<a class="icard" href="${plink(p)}" style="border-left-color:${col(p.sector)}"><span class="h"><b>${esc(p.name)}</b><span class="zh">${esc(p.zh)}</span></span><span class="t">${esc(postText(p))}</span>${(A !== 'any' || S === 'age' || S === 'young') ? `<span class="t">${age27(p) !== null ? age27(p) + ' at end of 2027' : 'Birth year not recorded'}</span>` : ''}<span class="badges">${isAlt(p, d) ? '<span class="tag">CC alternate</span>' : ''}${body ? `<span class="tag alert">${body}</span>` : ''}${st && st !== 'Designate' ? stTag(p, p.status === 'unclear' ? 'warn' : ['retired', 'deceased', 'former'].includes(p.status) ? '' : 'alert') : ''}${p.posts[0] && p.posts[0].q ? qTag(p.posts[0]) : ''}${current(p) && !p.posts.length ? (p.noPost ? '<span class="tag" data-help="nopost">No current post</span>' : '<span class="tag warn" data-help="verify">Post being verified</span>') : ''}${p.us && p.us.length ? '<span class="tag">Time in the US</span>' : ''}</span></a>`; }).join('') || '<p class="muted">Nobody matches this list yet.</p>'}</div>`;
+}
+
+/* ---------- person drawer ---------- */
+function primeNotes(p) { PN = [];
+  p.posts.forEach(x => x.src.forEach(srcTag)); (p.noPostSrc || []).forEach(srcTag); p.src.forEach(srcTag); (p.us || []).forEach(u => srcTag(u.src)); p.rep.forEach(r => srcTag(r.src)); p.outlook.forEach(o => srcTag(o.src));
+  p.career.forEach(c => c.src.forEach(srcTag)); neighbors(p.id).forEach(({t}) => srcTag(t.src)); }
+function viewPerson(p) {
+  primeNotes(p);
+  const d = today(), st = statusLabel(p), bodies = [], tab = ST.tab, ties = neighbors(p.id);
+  if (inPBSC(p, d)) bodies.push('Politburo Standing Committee'); else if (inPB(p, d)) bodies.push('Politburo');
+  if (inBody(p, 'SEC', d)) bodies.push('Secretariat'); if (inBody(p, 'CMC', d)) bodies.push('Central Military Commission'); if (inBody(p, 'CC', d)) bodies.push('20th Central Committee'); else if (isAlt(p, d)) bodies.push('20th Central Committee, alternate member');
+  const past = p.mem.filter(m => m.to).map(m => ({PBSC: 'Standing Committee', PB: 'Politburo', CMC: 'Central Military Commission', SEC: 'Secretariat', CC: 'Central Committee', CCA: 'Central Committee alternate'}[m.body] + ', ' + m.from.slice(0, 4) + ' to ' + m.to.slice(0, 4)));
+  let posts = p.posts.map(x => `<div>${esc(x.title)}${x.since ? ` <span class="muted">since ${esc(fmt(x.since))}</span>` : ''} ${qTag(x)}${x.asOf && !x.since ? ` <span class="muted small">as of ${esc(fmt(x.asOf))}</span>` : ''} ${x.src.map(srcTag).join(' ')}</div>`).join('');
+  if (!posts && current(p) && p.noPost) posts = `<div><span class="tag" data-help="nopost">No current post</span> ${esc(p.noPost)} ${(p.noPostSrc || []).map(srcTag).join(' ')}</div>`;
+  if (!posts) posts = current(p) ? `<div><span class="tag warn" data-help="verify">Post being verified</span> ${p.elected ? 'When elected in October 2022: ' + esc(p.elected) + '.' : ''}</div>` : `<div class="muted">${esc(postText(p))}</div>`;
+  let body = '';
+  if (tab === 'profile') {
+    body += `<section class="block"><h3>Brief biography</h3><p>${esc(p.bio)}</p>${p.src.length ? '<div style="margin-top:6px;display:flex;gap:4px 12px;flex-wrap:wrap">' + p.src.map(srcTag).join('') + '</div>' : ''}</section>`;
+    if (p.us && p.us.length) body += `<section class="block"><h3>Time in the United States</h3>${p.us.map(u => `<div class="claim"><b>${esc(u.when)}</b>, ${esc(u.where)}<br>${esc(u.what)}<br>${srcTag(u.src)}</div>`).join('')}</section>`;
+    if (p.areas.length) body += `<section class="block"><h3>Areas of decision-making</h3><ul style="margin:6px 0 0;padding-left:20px;line-height:24px">${p.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>`;
+    if (p.rep.length) body += `<section class="block"><h3>Reputation and reported leanings</h3>${p.rep.map(r => `<div class="claim">${esc(r.text)}${r.reviewed ? '' : ' <span class="tag warn">Awaiting review</span>'}<br>${srcTag(r.src)}</div>`).join('')}</section>`;
+    if (ties.length) body += `<section class="block"><h3>Documented ties</h3>${ties.map(({t, o}) => `<div class="claim">${pl(o)}<br>${esc(t.label)}${t.years ? ', ' + esc(t.years) : ''}<br>${srcTag(t.src)}</div>`).join('')}</section>`;
+    if (p.outlook.length) body += `<section class="block"><h3>2027 outlook</h3><p class="muted small">Analysts' forecasts for the 21st Party Congress.</p>${p.outlook.map(o => `<div class="claim">${esc(o.text)}<br>${srcTag(o.src)}</div>`).join('')}</section>`;
+  } else if (tab === 'career') {
+    body += p.career.length ? `<ol class="ladder">${p.career.map(c => `<li><span class="yr">${esc(ld(c.from))}${c.to ? ' to ' + esc(ld(c.to)) : ''}</span><span class="rail"><i></i><s></s></span><span class="step">${esc(c.title)}${c.place ? '<br><span class="muted small">' + esc(c.place) + '</span>' : ''}${c.xi ? '<br><span class="tag alert">Served under Xi</span>' : ''}${c.src.length ? '<br>' + c.src.map(srcTag).join(' ') : '<br><span class="muted small">Source to be matched</span>'}</span></li>`).join('')}</ol>` : '<p class="muted">Not yet compiled.</p>';
+  } else {
+    body = PN.length ? `<ol class="notes">${PN.map(id => { const s = D.sources[id]; return `<li>${esc(s.note)}${s.url ? ` <a href="${esc(s.url)}">Link</a>` : ''}</li>`; }).join('')}</ol>` : '<p class="muted">No sources recorded.</p>';
+  }
+  const cnt = {career: p.career.length, sources: PN.length};
+  return `<div class="dtop"><button type="button" class="btn" data-act="close">← Back</button>${p.link ? `<a class="small" href="${esc(p.link)}">Official profile ↗</a>` : ''}</div>
+  <div class="phead"><div class="mono zh" aria-hidden="true" style="background:${col(p.sector)}">${esc((p.zh || p.name).charAt(0))}</div><div><h1>${esc(p.name)} <span class="zh">${esc(p.zh)}</span></h1><div class="posts">${posts}</div></div></div>
+  <dl class="facts">${p.born ? `<dt>Born</dt><dd>${esc(fmt(p.born))}${p.place ? ', ' + esc(p.place) : ''}</dd><dt>Age, end of 2027</dt><dd>${age27(p)}</dd>` : ''}
+  ${p.rank ? `<dt>Rank</dt><dd>${esc(p.rank)}</dd>` : ''}
+  <dt>Status</dt><dd>${st ? stTag(p, p.status === 'unclear' ? 'warn' : current(p) || ['retired', 'deceased', 'former'].includes(p.status) ? '' : 'alert') : p.unverified ? '<span class="tag warn" data-help="verify">Not yet verified</span>' : 'In office'}${p.statusDate ? ' ' + esc(fmt(p.statusDate)) : ''}</dd>
+  ${p.statusNote ? `<dt>Note</dt><dd>${esc(p.statusNote)}</dd>` : ''}
+  ${bodies.length ? `<dt>Bodies</dt><dd>${bodies.join('<br>')}</dd>` : ''}${past.length ? `<dt>Earlier</dt><dd>${past.map(esc).join('<br>')}</dd>` : ''}
+  ${p.party && p.party !== 'CCP' ? `<dt>Party</dt><dd>${esc(p.party)}</dd>` : ''}
+  <dt>Branch</dt><dd><span class="dot" style="background:${col(p.sector)};margin-right:6px"></span>${esc(SECT[p.sector] || '')}</dd>
+  <dt>Last checked</dt><dd>${esc(fmt(p.checked))}</dd></dl>
+  <div class="tabs" role="tablist">${[['profile', 'Profile'], ['career', 'Career'], ['sources', 'Sources']].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}${cnt[k] ? ` <span class="muted">${cnt[k]}</span>` : ''}</button>`).join('')}</div>${body}
+  <p class="muted small" style="margin-top:26px">How to cite: “${esc(p.name)},” PRC Leadership Atlas, compiled by Jody Segar, last checked ${esc(fmt(p.checked))}.<br>© 2026 Jody Segar. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>.</p>`;
+}
+function openDrawer(p) { ST.person = p.id; const dr = $('drawer'); dr.innerHTML = viewPerson(p); PN = null; dr.hidden = false; $('shade').hidden = false; dr.scrollTop = 0; dr.focus({preventScroll: true}); }
+function closeDrawer() { ST.person = null; $('drawer').hidden = true; $('shade').hidden = true; }
+const viewHash = () => '#' + ST.view;
+
+/* ---------- changes and about ---------- */
+function viewChanges() {
+  return `<div class="titlebar"><h1>Changes</h1></div><p class="lede">Personnel moves recorded in the atlas, newest first.</p>
+  <div class="card">${D.changes.slice().sort((a, b) => b.date.localeCompare(a.date)).map(c => `<div class="change"><span class="muted">${esc(fmt(c.date))}</span><span>${esc(c.text)}<br><span class="small">${c.ids.filter(id => BY[id]).map(id => `<a href="${plink(BY[id])}">${esc(BY[id].name)}</a>`).join(' · ')}</span> ${srcTag(c.src)}</span></div>`).join('')}</div>`;
+}
+function viewAbout() {
+  const c = D.meta.counts, cur = D.people.filter(current), n = s => cur.filter(p => p.sector === s).length;
+  const ccAll = D.people.filter(p => inBody(p, 'CC', today())), altAll = D.people.filter(p => isAlt(p)), odd = L => L.filter(p => !current(p)).length;
+  const srcs = Object.values(D.sources).filter(s => s.url).sort((a, b) => a.note.localeCompare(b.note));
+  return `<div class="prose"><h1>About the atlas</h1>
+  <p class="muted" style="margin-top:4px">Compiled by Jody Segar</p>
+  <p>The PRC Leadership Atlas records who holds the leading posts in China's party, state and military hierarchies, how they reached them, and what has been reliably reported about them. Every post and date is tied to a cited source, and the record is updated daily. Data are current as of ${esc(fmt(D.meta.asOf))}.</p>
+  <h2>Coverage</h2>
+  <p>${c.current} officials in office: the Politburo, Secretariat and central party organs (${n('party')}); the State Council, its ministers and commission heads (${n('state')}); the Central Military Commission, its departments, the five theater commands, the services and arms (${n('military')}); the NPC, CPPCC and top courts (${n('legislature') + n('judiciary')}); the party secretaries and governors of all 31 provincial-level units, with other provincial figures who sit on the Central Committee (${n('province')}); and the heads of the largest central state firms and banks (${n('soe')}). The 20th Central Committee is covered in full: ${ccAll.length} sitting full members and ${altAll.length} alternates, of whom ${odd(ccAll) + odd(altAll)} are under investigation or out of public view. A further ${c.total - c.current} officials who have been expelled, placed under investigation, retired or left office are kept so that the record of removals since 2022 and the timeline back to November 2012 remain complete.</p>
+  <p>${c.full} officials have full profiles, with a sourced career ladder and, where available, attributed assessments. The others have basic profiles: a sourced current post, birth date where known and a short note. Vice ministers and the heads of State Council agencies are being added and will be listed in the State Council branch once the set is complete; until then they can be found through search and the People list.</p>
+  <h2>Method</h2>
+  <p>Posts and dates come from official announcements (Xinhua, People's Daily, gov.cn, the NPC, ministry and provincial websites, the Ministry of National Defense, the State-owned Assets Supervision and Administration Commission) and, where official notices are lacking, from established reporting and the Chinese Wikipedia rosters of the 20th Central Committee. Military posts that have been reported but not formally announced are marked “Reported.” Officials who have dropped from public view without any announcement are marked “Status unclear,” with the reporting cited. Assessments of an official's reputation, patrons or leanings are given only with attribution to the scholar or outlet that made them; the atlas does not characterize officials in its own voice. Time spent studying, training or working in the United States is recorded with dates, places and purpose. Ages are given at the end of 2027, the year of the 21st Party Congress, and are calculated from birth years.</p>
+  <h2>Updates</h2>
+  <p>A daily review of official announcements and established reporting adds appointments, transfers and promotions as they are announced. Removals, investigations, expulsions and disappearances are held for the editor's review before they appear. The Changes page lists every recorded move with its source.</p>
+  <h2>How to cite</h2>
+  <p>“[Name],” PRC Leadership Atlas, compiled by Jody Segar, last checked [date]. Each profile gives its own citation line and the date it was last checked.</p>
+  <h2>Rights and reuse</h2>
+  <p>© 2026 Jody Segar. The text and data of the atlas are licensed under a Creative Commons Attribution-NonCommercial 4.0 International License (<a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>): they may be shared and adapted for non-commercial purposes, with credit to the PRC Leadership Atlas. The sources cited remain the property of their publishers.</p>
+  <h2>Map data</h2>
+  <p>Provincial boundaries are simplified from the map data distributed with Apache ECharts 4.9.0 (Apache License 2.0). Taiwan, Hong Kong and Macao are outlined but not covered by the atlas.</p>
+  <h2>Sources</h2><ol class="notes" style="margin-top:10px">${srcs.map(s => `<li>${esc(s.note)} <a href="${esc(s.url)}">Link</a></li>`).join('')}</ol></div>`;
+}
+
+/* ---------- search and events ---------- */
+function setupSearch() {
+  const q = $('q'), ul = $('qr');
+  if (window.matchMedia('(max-width:640px)').matches) q.placeholder = 'Search name or 姓名';
+  const run = () => { const v = q.value.trim().toLowerCase(); if (!v) { ul.hidden = true; return; }
+    const hits = D.people.filter(p => (p.name + ' ' + p.zh + ' ' + postText(p) + ' ' + (p.former || '') + ' ' + (p.rank || '')).toLowerCase().includes(v)).sort((a, b) => (current(b) - current(a)) || rankKey(a) - rankKey(b)).slice(0, 12);
+    ul.innerHTML = hits.map(p => `<li><a href="${plink(p)}"><b>${esc(p.name)}</b> <span class="zh">${esc(p.zh)}</span><br><span class="muted small">${esc(postText(p))}</span></a></li>`).join('') || '<li class="muted" style="padding:8px">No match</li>';
+    ul.hidden = false; };
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = ul.querySelector('a'); if (a) { location.hash = a.getAttribute('href'); ul.hidden = true; q.value = ''; q.blur(); } } if (e.key === 'Escape') ul.hidden = true; });
+  ul.addEventListener('click', () => { ul.hidden = true; q.value = ''; });
+  document.addEventListener('click', e => { if (!e.target.closest('.search')) ul.hidden = true; });
+}
+let hoverAt = 0;
+function showPop(hb) {
+  const pop = $('pop'); if (!HELP[hb.dataset.help]) return;
+  pop.textContent = HELP[hb.dataset.help]; pop.dataset.for = hb.dataset.help; pop.hidden = false;
+  const r = hb.getBoundingClientRect(), w = pop.offsetWidth, hgt = pop.offsetHeight;
+  pop.style.left = Math.max(12, Math.min(r.left - 12, window.innerWidth - w - 12)) + 'px';
+  pop.style.top = (r.bottom + 8 + hgt > window.innerHeight ? Math.max(12, r.top - hgt - 8) : r.bottom + 8) + 'px';
+}
+function bindGlobal() {
+  const pop = $('pop'), tip = $('tip');
+  document.addEventListener('mouseover', e => { const hb = e.target.closest && e.target.closest('[data-help]'); if (hb) { showPop(hb); hoverAt = Date.now(); } });
+  document.addEventListener('mouseout', e => { const hb = e.target.closest && e.target.closest('[data-help]'); if (hb && !hb.contains(e.relatedTarget)) pop.hidden = true; });
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const hb = t.closest('[data-help]');
+    if (hb && !hb.closest('a')) { e.preventDefault(); const open = !pop.hidden && pop.dataset.for === hb.dataset.help && Date.now() - hoverAt > 600;
+      if (open) { pop.hidden = true; return; }
+      showPop(hb); return; }
+    if (!t.closest('#pop')) pop.hidden = true;
+    if (t.id === 'shade') { location.hash = viewHash(); return; }
+    if (t.closest('#modebtn')) { setMode(document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); return; }
+    const act = t.closest('[data-act]');
+    if (act) { const a = act.dataset.act;
+      if (a === 'close') location.hash = viewHash();
+      else if (a === 'tl') { ST.tlOpen = !ST.tlOpen; render(); }
+      else if (a === 'now') { ST.date = today(); render(); }
+      else if (a === 'nopost') { e.preventDefault(); ST.filter = 'nopost'; ST.sort = 'name'; location.hash = 'people'; }
+      return; }
+    const br = t.closest('[data-branch]'); if (br) { ST.branch = br.dataset.branch; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    const pv = t.closest('[data-prov]'); if (pv) { ST.prov = pv.dataset.prov; document.querySelectorAll('.pu.on').forEach(x => x.classList.remove('on')); pv.classList.add('on'); $('provinfo').innerHTML = provInfo(ST.prov); return; }
+    const md = t.closest("[data-layout]"); if (md) { ST.mode = md.dataset.layout; render(); return; }
+    const fb = t.closest('[data-f]'); if (fb) { ST.filter = fb.dataset.f; render(); return; }
+    const tb = t.closest('[data-tab]'); if (tb && ST.person) { ST.tab = tb.dataset.tab; const dr = $('drawer'), y = dr.scrollTop; dr.innerHTML = viewPerson(BY[ST.person]); PN = null; dr.scrollTop = y; return; }
+  });
+  document.addEventListener('toggle', e => { if (e.target.id === 'latest') ST.latestOpen = e.target.open; }, true);
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'sort') { ST.sort = t.value; render(); }
+    else if (t.id === 'flt') { ST.filter = t.value; render(); }
+    else if (t.id === 'agef') { ST.age = t.value; render(); }
+    else if (t.id === 'showgone') { ST.showGone = t.checked; const y = window.scrollY; render(); window.scrollTo(0, y); }
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.prov) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); return; } if (e.key === 'Escape') { if (!pop.hidden) pop.hidden = true; else if (ST.person) location.hash = viewHash(); } });
+  window.addEventListener('scroll', () => { pop.hidden = true; }, {passive: true});
+  $('drawer').addEventListener('scroll', () => { pop.hidden = true; }, {passive: true});
+  document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) { tip.textContent = el.dataset.tip; tip.hidden = false; } else tip.hidden = true; });
+  document.addEventListener('mousemove', e => { if (!tip.hidden) { tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 330) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } });
+}
+boot();
+</script>
+</body>
+</html>
+
+</body></html>
